@@ -502,6 +502,16 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.startPetals();
+    this._videoT = setTimeout(() => {
+      const video = document.querySelector('#gallery-1');
+      if (!video) return;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('loop', '');
+      video.play().catch(() => {});
+    }, 0);
     this._mq = window.matchMedia('(max-width: 680px)');
     this._onMq = (e) => this.setState({ isMobile: e.matches });
     this._mq.addEventListener('change', this._onMq);
@@ -520,6 +530,7 @@ class Component extends DCLogic {
     clearTimeout(this._autoT);
     clearInterval(this._cd);
     clearTimeout(this._ct);
+    clearTimeout(this._videoT);
     clearInterval(this._fade);
   }
 
