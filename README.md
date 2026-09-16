@@ -1,22 +1,73 @@
-# CODING AGENTS: READ THIS FIRST
+# To'y taklifnomasi — Shakhzod & Madina
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+10.10.2026 · Toshkent
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+Onlayn taklifnoma uch tilda: o'zbekcha, ingliz va koreys.
 
-## What you should do — IMPORTANT
+## Tuzilishi
 
-**Read `editing-document/project/Wedding Envelope.dc.html` in full.** The user had this file open when they triggered the handoff, so it's almost certainly the primary design they want built. Read it top to bottom — don't skim. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+```
+index.html        til tanlash sahifasi
+uz/index.html     o'zbekcha (RSVP formasi bilan)
+en/index.html     ingliz
+kor/index.html    koreys
+assets/           surat, video, musiqa
+support.js        sahifa mexanikasi (konvert, animatsiya)
+main.py           RSVP serveri (ixtiyoriy)
+```
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+Har bir til papkasida `<base href="../">` bor — shuning uchun uchala sahifa
+`assets/` va `support.js` fayllarini ildizdan oladi, nusxalash shart emas.
 
-## About the design files
+## Mahalliy ishga tushirish
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
+Oddiy statik server yetarli:
 
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
+```bash
+python -m http.server 8000
+```
 
-## Bundle contents
+Keyin brauzerda: http://127.0.0.1:8000/
 
-- `editing-document/README.md` — this file
-- `editing-document/project/` — the `Editing document` project files (HTML prototypes, assets, components)
+RSVP javoblarini ham sinash uchun FastAPI serveri:
+
+```bash
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
+
+## GitHub Pages
+
+Repo Pages uchun tayyor (`.nojekyll` bor). Settings → Pages → Source: `main`
+branch, papka `/ (root)`. Manzil: https://shakhzodmir.github.io/invitation-main/
+
+## RSVP (tashrifni tasdiqlash)
+
+Faqat o'zbekcha versiyada. Javob ikki joyga yoziladi:
+
+1. `localStorage` — mehmon sahifani qayta ochsa, javobi saqlanib qoladi;
+2. `POST /rsvp` — serverga, u yerdan `rsvps.jsonl` fayliga va Telegramga.
+
+Telegram uchun server muhitida ikki o'zgaruvchi kerak:
+
+```
+TELEGRAM_BOT_TOKEN=...
+TELEGRAM_CHAT_ID=...
+```
+
+GitHub Pages statik bo'lgani uchun server alohida joylashadi (masalan Render).
+Manzili `uz/index.html` ichida, `const api = ...` qatorida ko'rsatilgan.
+`main.py` dagi CORS ro'yxatida Pages domeni bo'lishi shart.
+
+## Tahrirlash
+
+Matnlar to'g'ridan-to'g'ri HTML ichida — alohida tarjima fayli yo'q.
+Bir narsani o'zgartirsangiz (sana, manzil, karta raqami), uchala faylda
+ham o'zgartirishni unutmang.
+
+Karta raqamlari:
+
+| Til | Karta |
+|-----|-------|
+| uz | `uz/index.html` ichida, `copyCard1` / `copyCard2` |
+| en, kor | 토스뱅크 · 1000-2706-3511 |

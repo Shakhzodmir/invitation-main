@@ -13,7 +13,7 @@ app = FastAPI()
 # The site on GitHub Pages posts RSVPs here from a different origin.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://shoxa-mir.github.io"],
+    allow_origins=["https://shakhzodmir.github.io"],
     allow_methods=["POST"],
     allow_headers=["Content-Type"],
 )

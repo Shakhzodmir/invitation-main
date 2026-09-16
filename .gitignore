@@ -1,3 +1,6 @@
 __pycache__/
 rsvps.jsonl
 .tmp-media-tools/
+.image-slots.state.json
+.thumbnail
+index (Standalone).html
