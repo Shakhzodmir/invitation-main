@@ -388,6 +388,15 @@ class Component extends DCLogic {
   audioRef = React.createRef();
   _petals = [];
 
+  startGalleryVideo = () => {
+    const v = document.getElementById('gallery-1');
+    if (!v) return;
+    v.muted = true;            // required for unattended playback
+    v.playsInline = true;
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+
   startMusic = () => {
     const a = this.audioRef.current;
     if (!a || this.state.musicStarted) return;
@@ -537,6 +546,7 @@ class Component extends DCLogic {
   open = () => {
     if (this.state.phase !== 'sealed') return;
     this.startMusic();
+    this.startGalleryVideo();
     const sp = this.props.openSpeed ?? 1;
     const s = (ms) => ms / sp;
     this.setState({ phase: 'breaking' });
@@ -544,7 +554,10 @@ class Component extends DCLogic {
     this._t2 = setTimeout(() => this.setState({ flapBehind: true }), s(1080));
     this._t6 = setTimeout(() => this.setState({ phase: 'zoom' }), s(1500));
     this._t3 = setTimeout(() => this.setState({ phase: 'opened' }), s(3000));
-    this._t4 = setTimeout(() => this.setState({ phase: 'revealed' }), s(3800));
+    this._t4 = setTimeout(() => {
+      this.setState({ phase: 'revealed' });
+      this.startGalleryVideo();   // retry once the pane is actually visible
+    }, s(3800));
   };
 
   replay = () => {

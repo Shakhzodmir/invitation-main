@@ -219,40 +219,6 @@
       </div>
     </div>
 
-    <!-- RSVP form -->
-    <div data-screen-label="RSVP" style="margin:0 28px;padding:32px 28px;background:#fff;border:1px solid rgba(176,141,62,.35);text-align:center;display:flex;flex-direction:column;gap:18px;animation:tk-reveal 1s ease both;animation-timeline:view();animation-range:entry 0% entry 40%">
-      <div style="font-family:Jost,sans-serif;font-size:11px;letter-spacing:5px;color:#b08d3e">TASHRIFNI TASDIQLASH</div>
-      <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
-        <p style="margin:0;font-size:16px;line-height:1.6;color:#5a4f3d">Iltimos, 2026-yil 1-oktabrgacha javobingizni bildiring.</p>
-        <input value="{{ rsvpName }}" onChange="{{ onNameChange }}" placeholder="Ismingiz va familiyangiz" style="font-family:Jost,sans-serif;font-size:15px;padding:14px 16px;border:1px solid rgba(176,141,62,.5);background:#faf7f0;color:#3a3226;outline:none;text-align:center;width:100%;box-sizing:border-box">
-        <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
-          <div style="font-family:Jost,sans-serif;font-size:13px;letter-spacing:1px;color:#6b5d45">To‘yga tashrif buyurasizmi?</div>
-          <div style="display:flex;gap:10px">
-            <button onClick="{{ chooseYes }}" style="{{ yesBtnStyle }}">Ha, albatta boraman</button>
-            <button onClick="{{ chooseNo }}" style="{{ noBtnStyle }}">Afsuski, kela olmayman</button>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
-            <div style="font-family:Jost,sans-serif;font-size:13px;letter-spacing:1px;color:#6b5d45">Jami necha kishi tashrif buyurasiz? (o‘zingiz bilan birga)</div>
-            <div style="display:flex;align-items:center;gap:0;border:1px solid rgba(176,141,62,.5)">
-              <button onClick="{{ guestsMinus }}" style="font-family:Jost,sans-serif;font-size:18px;width:44px;height:44px;background:none;border:none;border-right:1px solid rgba(176,141,62,.5);color:#7a6230;cursor:pointer" style-hover="background:#f3ecdd">−</button>
-              <div style="font-family:Jost,sans-serif;font-size:16px;font-weight:500;width:64px;text-align:center">{{ guestCount }}</div>
-              <button onClick="{{ guestsPlus }}" style="font-family:Jost,sans-serif;font-size:18px;width:44px;height:44px;background:none;border:none;border-left:1px solid rgba(176,141,62,.5);color:#7a6230;cursor:pointer" style-hover="background:#f3ecdd">+</button>
-            </div>
-        </div>
-        <sc-if value="{{ rsvpError }}" hint-placeholder-val="{{ false }}">
-          <div style="font-family:Jost,sans-serif;font-size:13px;color:#9e2b25">{{ rsvpError }}</div>
-        </sc-if>
-        <button onClick="{{ submitRsvp }}" style="font-family:Jost,sans-serif;font-size:13px;letter-spacing:3px;padding:14px 20px;background:#b08d3e;color:#faf7f0;border:none;cursor:pointer;width:100%" style-hover="background:#9a7a32">JAVOBNI YUBORISH</button>
-      </sc-if>
-      <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:26px;color:#b08d3e">✦</div>
-        <div style="font-size:20px;font-weight:600">{{ thanksTitle }}</div>
-        <p style="margin:0;font-size:16px;line-height:1.6;color:#5a4f3d">{{ thanksText }}</p>
-        <button onClick="{{ resetRsvp }}" style="font-family:Jost,sans-serif;font-size:11px;letter-spacing:2px;padding:10px 16px;background:none;border:1px solid rgba(176,141,62,.5);color:#7a6230;cursor:pointer;align-self:center">JAVOBNI O‘ZGARTIRISH</button>
-      </sc-if>
-    </div>
-
     <!-- Gifts -->
     <div data-screen-label="Gifts" style="padding:44px 36px 16px;text-align:center;display:flex;flex-direction:column;gap:10px;animation:tk-reveal 1s ease both;animation-timeline:view();animation-range:entry 0% entry 40%">
       <div style="font-family:Jost,sans-serif;font-size:11px;letter-spacing:5px;color:#b08d3e">SOVG‘A HAQIDA</div>
@@ -397,7 +363,7 @@
       </div>
 
       <!-- wax seal -->
-      <button onClick="{{ open }}" aria-label="Break the seal and open the invitation" style="position: absolute; left: 50%; top: 50%; z-index: 8; width: {{ sealD }}; height: {{ sealD }}; padding: 0; border: none; background: none; cursor: pointer; transform: translate(-50%, -50%) {{ sealExtra }}; opacity: {{ sealOpacity }}; transition: transform {{ durSeal }} cubic-bezier(0.5, -0.2, 0.7, 0.6), opacity {{ durSeal }} ease; animation: {{ sealAnim }}; filter: drop-shadow(0 7px 13px rgba(96, 66, 12, 0.42));">
+      <button onClick="{{ open }}" aria-label="Muhrni ochib, taklifnomani o‘qish" style="position: absolute; left: 50%; top: 50%; z-index: 8; width: {{ sealD }}; height: {{ sealD }}; padding: 0; border: none; background: none; cursor: pointer; transform: translate(-50%, -50%) {{ sealExtra }}; opacity: {{ sealOpacity }}; transition: transform {{ durSeal }} cubic-bezier(0.5, -0.2, 0.7, 0.6), opacity {{ durSeal }} ease; animation: {{ sealAnim }}; filter: drop-shadow(0 7px 13px rgba(96, 66, 12, 0.42));">
         <img src="assets/wax-seal.png" alt="" style="display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none;">
         <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none;">
           <span style="font-family: 'Pinyon Script', cursive; font-size: {{ initialsFs }}; color: #755117; text-shadow: 0 1px 0 rgba(255,244,208,0.6); transform: translateY(-18%) rotate(-15deg);">Sh &amp; M</span>
@@ -421,7 +387,7 @@ class Component extends DCLogic {
     flapBehind: false,
     isMobile: typeof window !== 'undefined' && window.matchMedia('(max-width: 680px)').matches,
     // taklifnoma page
-    now: Date.now(), name: '', attending: null, submitted: false, error: '', copied: null, guests: 1,
+    now: Date.now(), copied: null,
     // background music
     muted: false, musicStarted: false,
     // gift card dropdowns
@@ -432,6 +398,15 @@ class Component extends DCLogic {
   invPageRef = React.createRef();
   audioRef = React.createRef();
   _petals = [];
+
+  startGalleryVideo = () => {
+    const v = document.getElementById('gallery-1');
+    if (!v) return;
+    v.muted = true;            // required for unattended playback
+    v.playsInline = true;
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  };
 
   startMusic = () => {
     const a = this.audioRef.current;
@@ -533,12 +508,8 @@ class Component extends DCLogic {
     if (this.props.autoOpen) {
       this._autoT = setTimeout(() => this.open(), 2500);
     }
-    // taklifnoma page: countdown tick + saved RSVP
+    // taklifnoma page: countdown tick
     this._cd = setInterval(() => this.setState({ now: Date.now() }), 1000);
-    try {
-      const saved = JSON.parse(localStorage.getItem('taklifnoma-rsvp') || 'null');
-      if (saved && saved.name) this.setState({ name: saved.name, attending: saved.attending, guests: saved.guests || 1, submitted: true });
-    } catch (e) {}
   }
 
   componentWillUnmount() {
@@ -571,6 +542,7 @@ class Component extends DCLogic {
   open = () => {
     if (this.state.phase !== 'sealed') return;
     this.startMusic();
+    this.startGalleryVideo();
     const sp = this.props.openSpeed ?? 1;
     const s = (ms) => ms / sp;
     this.setState({ phase: 'breaking' });
@@ -578,7 +550,10 @@ class Component extends DCLogic {
     this._t2 = setTimeout(() => this.setState({ flapBehind: true }), s(1080));
     this._t6 = setTimeout(() => this.setState({ phase: 'zoom' }), s(1500));
     this._t3 = setTimeout(() => this.setState({ phase: 'opened' }), s(3000));
-    this._t4 = setTimeout(() => this.setState({ phase: 'revealed' }), s(3800));
+    this._t4 = setTimeout(() => {
+      this.setState({ phase: 'revealed' });
+      this.startGalleryVideo();   // retry once the pane is actually visible
+    }, s(3800));
   };
 
   replay = () => {
@@ -596,16 +571,9 @@ class Component extends DCLogic {
     const sp = this.props.openSpeed ?? 1;
 
     // taklifnoma page
-    const { name, attending, submitted, error, guests } = this.state;
     const target = new Date(2026, 9, 10, 18, 0, 0).getTime();
     const diff = Math.max(0, target - this.state.now);
     const pad = n => String(n).padStart(2, '0');
-    const btn = active => ({
-      fontFamily: 'Jost,sans-serif', fontSize: '13px', padding: '12px 14px', cursor: 'pointer',
-      border: '1px solid ' + (active ? '#b08d3e' : 'rgba(176,141,62,.5)'),
-      background: active ? '#b08d3e' : 'transparent',
-      color: active ? '#faf7f0' : '#7a6230', flex: '1'
-    });
 
     const sealed = phase === 'sealed';
     const flapOpen = phase === 'opening' || phase === 'letter' || phase === 'zoom' || phase === 'opened' || phase === 'revealed' || phase === 'returning';
@@ -671,27 +639,6 @@ class Component extends DCLogic {
       cdH: pad(Math.floor(diff / 3600000) % 24),
       cdM: pad(Math.floor(diff / 60000) % 60),
       cdS: pad(Math.floor(diff / 1000) % 60),
-      rsvpName: name,
-      onNameChange: e => this.setState({ name: e.target.value, error: '' }),
-      chooseYes: () => this.setState({ attending: true, error: '' }),
-      chooseNo: () => this.setState({ attending: false, error: '' }),
-      yesBtnStyle: btn(attending === true),
-      noBtnStyle: btn(attending === false),
-      rsvpError: error,
-      showGuests: attending === true,
-      guestCount: String(guests),
-      guestsMinus: () => this.setState(s => ({ guests: Math.max(1, s.guests - 1) })),
-      guestsPlus: () => this.setState(s => ({ guests: Math.min(10, s.guests + 1) })),
-      submitRsvp: () => {
-        if (!name.trim()) return this.setState({ error: 'Iltimos, ismingizni kiriting.' });
-        if (attending === null) return this.setState({ error: 'Iltimos, javob variantini tanlang.' });
-        try { localStorage.setItem('taklifnoma-rsvp', JSON.stringify({ name: name.trim(), attending, guests: attending ? guests : 0, at: Date.now() })); } catch (e) {}
-        // forward to the couple's Telegram via the backend; never blocks the guest
-        const api = location.hostname.endsWith('github.io') ? 'https://wedding-invitation-u5nc.onrender.com/rsvp' : '/rsvp';
-        try { fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name.trim(), attending, guests: attending ? guests : 0, lang: 'uz' }) }).catch(() => {}); } catch (e) {}
-        this.setState({ submitted: true });
-      },
-      resetRsvp: () => this.setState({ submitted: false }),
       copyCard1: () => this._copyCard('8600 0000 0000 0000', 1),
       copyCard2: () => this._copyCard('9860 0000 0000 0000', 2),
       // gift card dropdowns
@@ -706,13 +653,7 @@ class Component extends DCLogic {
       toggleCard1: () => this.setState(s => ({ card1Open: !s.card1Open })),
       toggleCard2: () => this.setState(s => ({ card2Open: !s.card2Open })),
       copy1Label: this.state.copied === 1 ? 'NUSXALANDI ✓' : 'NUSXA OLISH',
-      copy2Label: this.state.copied === 2 ? 'NUSXALANDI ✓' : 'NUSXA OLISH',
-      notSubmitted: !submitted,
-      submitted: submitted,
-      thanksTitle: attending ? 'Rahmat, ' + name.trim() + '!' : 'Javobingiz uchun rahmat, ' + name.trim() + '.',
-      thanksText: attending
-        ? 'Javobingiz qabul qilindi (' + guests + ' kishi). Sizni 2026-yil 10-oktabr, soat 18:00 da «Yashnobod» restoranida kutib qolamiz!'
-        : 'Javobingiz qabul qilindi. Kela olmasligingizdan afsusdamiz — duolaringiz biz bilan bo‘lsin.'
+      copy2Label: this.state.copied === 2 ? 'NUSXALANDI ✓' : 'NUSXA OLISH'
     };
   }
 }
