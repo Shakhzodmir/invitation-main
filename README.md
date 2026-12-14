@@ -1,73 +1,50 @@
-# To'y taklifnomasi — Shakhzod & Madina
+# Wedding invitation: Shakhzod & Madina
 
-10.10.2026 · Toshkent
+An online wedding invitation in three languages: Uzbek, English and Korean. 10 October 2026, Tashkent.
 
-Onlayn taklifnoma uch tilda: o'zbekcha, ingliz va koreys.
+**[Open the invitation](https://shakhzodmir.github.io/invitation-main/)**
 
-## Tuzilishi
+<p align="center">
+  <img src="docs/screens/languages.jpg" width="30%" alt="Choosing a language" />
+  <img src="docs/screens/envelope.jpg" width="30%" alt="The envelope with a seal: tap to open" />
+</p>
+
+## What is inside
+
+- **A language page**, then an envelope with a gold seal that opens the invitation.
+- **Three versions:** Uzbek, English and Korean, each with its own texts.
+- Photos, video and music, with gentle animation.
+- **A reply form** in the Uzbek version: the answer is kept on the guest's device and sent to Telegram.
+
+## Structure
 
 ```
-index.html        til tanlash sahifasi
-uz/index.html     o'zbekcha (RSVP formasi bilan)
-en/index.html     ingliz
-kor/index.html    koreys
-assets/           surat, video, musiqa
-support.js        sahifa mexanikasi (konvert, animatsiya)
-main.py           RSVP serveri (ixtiyoriy)
+index.html        language page
+uz/index.html     Uzbek (with the reply form)
+en/index.html     English
+kor/index.html    Korean
+assets/           photos, video, music
+support.js        envelope and animation
+main.py           reply server (optional)
 ```
 
-Har bir til papkasida `<base href="../">` bor — shuning uchun uchala sahifa
-`assets/` va `support.js` fayllarini ildizdan oladi, nusxalash shart emas.
+Each language folder has `<base href="../">`, so all three pages take `assets/` and `support.js` from the root.
 
-## Mahalliy ishga tushirish
-
-Oddiy statik server yetarli:
+## Run locally
 
 ```bash
 python -m http.server 8000
 ```
 
-Keyin brauzerda: http://127.0.0.1:8000/
-
-RSVP javoblarini ham sinash uchun FastAPI serveri:
+Then open http://127.0.0.1:8000/. To try the reply form as well, run the FastAPI server:
 
 ```bash
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 ```
 
-## GitHub Pages
+The server needs `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in its environment. GitHub Pages is static, so the server is hosted separately; its address is in `uz/index.html` (`const api = ...`), and the Pages domain must be in the CORS list of `main.py`.
 
-Repo Pages uchun tayyor (`.nojekyll` bor). Settings → Pages → Source: `main`
-branch, papka `/ (root)`. Manzil: https://shakhzodmir.github.io/invitation-main/
+## Editing
 
-## RSVP (tashrifni tasdiqlash)
-
-Faqat o'zbekcha versiyada. Javob ikki joyga yoziladi:
-
-1. `localStorage` — mehmon sahifani qayta ochsa, javobi saqlanib qoladi;
-2. `POST /rsvp` — serverga, u yerdan `rsvps.jsonl` fayliga va Telegramga.
-
-Telegram uchun server muhitida ikki o'zgaruvchi kerak:
-
-```
-TELEGRAM_BOT_TOKEN=...
-TELEGRAM_CHAT_ID=...
-```
-
-GitHub Pages statik bo'lgani uchun server alohida joylashadi (masalan Render).
-Manzili `uz/index.html` ichida, `const api = ...` qatorida ko'rsatilgan.
-`main.py` dagi CORS ro'yxatida Pages domeni bo'lishi shart.
-
-## Tahrirlash
-
-Matnlar to'g'ridan-to'g'ri HTML ichida — alohida tarjima fayli yo'q.
-Bir narsani o'zgartirsangiz (sana, manzil, karta raqami), uchala faylda
-ham o'zgartirishni unutmang.
-
-Karta raqamlari:
-
-| Til | Karta |
-|-----|-------|
-| uz | `uz/index.html` ichida, `copyCard1` / `copyCard2` |
-| en, kor | 토스뱅크 · 1000-2706-3511 |
+Texts are written directly in the HTML, there is no separate translation file. When you change a date or an address, change it in all three language files.
